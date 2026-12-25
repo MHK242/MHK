@@ -191,8 +191,9 @@ function renderAvatar(profile) {
 }
 
 async function loadPublicContent() {
-  const result = await api("/api/content");
-  siteContent = result.data || {};
+  const response = await fetch("/content.json");
+  if (!response.ok) throw new Error("خطا در دریافت اطلاعات سایت");
+  siteContent = await response.json();
 
   const profile = siteContent.profile || {};
   const settings = siteContent.settings || {};
