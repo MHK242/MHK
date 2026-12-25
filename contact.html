@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>تماس با من | MHK</title>
+
+  <meta
+    name="description"
+    content="فرم تماس با محمدحسین کاظمی و راه‌های ارتباطی MHK."
+  >
+
+  <meta name="theme-color" content="#030712">
+  <meta name="robots" content="index,follow">
+
+  <link
+    rel="canonical"
+    href="http://localhost:3000/contact.html"
+  >
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <meta
+    property="og:title"
+    content="تماس با محمدحسین کاظمی | MHK"
+  >
+
+  <meta
+    property="og:description"
+    content="ارسال پیام و مشاهده راه‌های ارتباطی محمدحسین کاظمی."
+  >
+
+  <meta property="og:type" content="website">
+
+  <meta
+    property="og:url"
+    content="http://localhost:3000/contact.html"
+  >
+
+  <meta
+    property="og:image"
+    content="http://localhost:3000/assets/og-image.jpg"
+  >
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="منوی اصلی">
+      <a href="index.html" class="brand" aria-label="صفحه اصلی MHK">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span data-profile-name>MHK</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="باز کردن منوی سایت"
+        aria-expanded="false"
+      >
+        منو
+      </button>
+
+      <div class="nav-links">
+        <a href="index.html">خانه</a>
+        <a href="projects.html">پروژه‌ها</a>
+        <a href="index.html#about">درباره من</a>
+        <a href="contact.html">تماس</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="contact-title">
+      <div class="container contact-box">
+        <div class="reveal">
+          <span class="eyebrow">
+            ارتباط
+          </span>
+
+          <h1
+            id="contact-title"
+            class="gradient-text"
+          >
+            تماس با من
+          </h1>
+
+          <p class="lead">
+            اگر سؤال، پیشنهاد یا پیامی دارید، فرم روبه‌رو را کامل
+            کنید. پیام شما در سمت سرور ذخیره می‌شود و فقط از طریق
+            پنل مدیریت قابل مشاهده است.
+          </p>
+
+          <article class="card socials-section">
+            <div class="project-icon" aria-hidden="true">✦</div>
+
+            <h2 class="section-title">
+              راه‌های ارتباطی
+            </h2>
+
+            <p>
+              لینک‌های فعال از پنل مدیریت کنترل می‌شوند و در این
+              بخش نمایش داده خواهند شد.
+            </p>
+
+            <div
+              id="socialLinks"
+              class="social-row"
+              style="margin-top: 16px;"
+              aria-live="polite"
+            ></div>
+          </article>
+        </div>
+
+        <form
+          id="contactForm"
+          class="card form reveal"
+          method="post"
+          novalidate
+        >
+          <div class="section-head">
+            <div class="section-kicker">
+              فرم تماس
+            </div>
+
+            <h2 class="section-title">
+              ارسال پیام
+            </h2>
+
+            <p class="section-desc">
+              تمام فیلدها الزامی هستند.
+            </p>
+          </div>
+
+          <div
+            id="contactNotice"
+            class="notice"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <div class="field">
+            <label for="name">
+              نام و نام خانوادگی
+            </label>
+
+            <input
+              class="input"
+              id="name"
+              name="name"
+              type="text"
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              placeholder="مثلاً محمد رضایی"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="email">
+              ایمیل
+            </label>
+
+            <input
+              class="input"
+              id="email"
+              name="email"
+              type="email"
+              maxlength="120"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="name@example.com"
+              dir="ltr"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="subject">
+              موضوع پیام
+            </label>
+
+            <input
+              class="input"
+              id="subject"
+              name="subject"
+              type="text"
+              minlength="2"
+              maxlength="120"
+              placeholder="موضوع پیام خود را بنویسید"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="message">
+              متن پیام
+            </label>
+
+            <textarea
+              class="textarea"
+              id="message"
+              name="message"
+              minlength="8"
+              maxlength="1500"
+              rows="7"
+              placeholder="پیام خود را اینجا بنویسید..."
+              required
+            ></textarea>
+          </div>
+
+          <p class="privacy-note">
+            با ارسال این فرم، پیام شما فقط برای مشاهده و پاسخ‌گویی
+            ذخیره می‌شود و از پنل مدیریت قابل حذف است.
+          </p>
+
+          <button
+            class="btn btn-primary"
+            type="submit"
+          >
+            ارسال پیام
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span data-footer-text>
+        ساخته‌شده با علاقه برای مسیر یادگیری و تجربه در دنیای فناوری.
+      </span>
+
+      <div
+        id="footerSocialLinks"
+        class="social-row"
+        aria-label="شبکه‌های اجتماعی"
+      ></div>
+    </div>
+  </footer>
+
+  <noscript>
+    برای ارسال فرم تماس باید JavaScript مرورگر را فعال کنید.
+  </noscript>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
