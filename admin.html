@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>پنل مدیریت | MHK</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#030712">
+
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body class="admin-body">
+  <section id="loginView" class="login-page hidden">
+    <form id="loginForm" class="card login-card form" method="post" novalidate>
+      <div class="section-head">
+        <div class="section-kicker">MHK Admin</div>
+        <h1 class="section-title">ورود به پنل مدیریت</h1>
+        <p class="section-desc">برای مدیریت محتوا، پروژه‌ها، لینک‌ها و پیام‌های سایت وارد شوید.</p>
+      </div>
+
+      <div id="loginNotice" class="notice" role="status" aria-live="polite"></div>
+
+      <div class="field">
+        <label for="username">نام کاربری</label>
+        <input class="input" id="username" name="username" type="text" autocomplete="username" placeholder="admin" required>
+      </div>
+
+      <div class="field">
+        <label for="password">رمز عبور</label>
+        <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required>
+      </div>
+
+      <button class="btn btn-primary" type="submit">ورود به پنل</button>
+      <a class="btn btn-ghost" href="index.html">بازگشت به سایت</a>
+    </form>
+  </section>
+
+  <section id="adminView" class="admin-shell hidden">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="brand" aria-label="بازگشت به سایت">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>پنل MHK</span>
+      </a>
+
+      <div class="admin-menu" role="tablist" aria-label="بخش‌های پنل مدیریت">
+        <button class="admin-tab active" data-tab="dashboardSection" type="button">داشبورد</button>
+        <button class="admin-tab" data-tab="profileSection" type="button">مدیریت پروفایل</button>
+        <button class="admin-tab" data-tab="projectsSection" type="button">مدیریت پروژه‌ها</button>
+        <button class="admin-tab" data-tab="interestsSection" type="button">مدیریت علایق</button>
+        <button class="admin-tab" data-tab="socialsSection" type="button">شبکه‌های اجتماعی</button>
+        <button class="admin-tab" data-tab="messagesSection" type="button">پیام‌ها</button>
+        <button class="admin-tab" data-tab="settingsSection" type="button">تنظیمات سایت</button>
+      </div>
+
+      <div class="actions">
+        <button id="saveContentBtn" class="btn btn-primary" type="button" disabled>ذخیره همه تغییرات</button>
+        <button id="logoutBtn" class="btn btn-danger" type="button">خروج</button>
+      </div>
+
+      <p class="privacy-note">
+        تغییرات فقط بعد از زدن دکمه «ذخیره همه تغییرات» ثبت می‌شوند.
+      </p>
+    </aside>
+
+    <main class="admin-main">
+      <div id="adminNotice" class="notice" role="status" aria-live="polite" style="margin-bottom: 16px;"></div>
+
+      <section id="dashboardSection" class="admin-section active">
+        <div class="section-head">
+          <div class="section-kicker">داشبورد</div>
+          <h1 class="section-title">خلاصه وضعیت سایت</h1>
+          <p class="section-desc">این بخش وضعیت کلی محتوای سایت را نشان می‌دهد.</p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat"><span>پروژه‌ها</span><strong id="statProjects">0</strong></div>
+          <div class="stat"><span>پیام‌ها</span><strong id="statMessages">0</strong></div>
+          <div class="stat"><span>علایق</span><strong id="statInterests">0</strong></div>
+          <div class="stat"><span>شبکه‌ها</span><strong id="statSocials">0</strong></div>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="project-icon" aria-hidden="true">✓</div>
+            <h3>وضعیت محتوا</h3>
+            <p>محتوای سایت از content.json خوانده می‌شود و از همین پنل قابل ویرایش است. پیام‌های فرم تماس هم در contacts.json ذخیره می‌شوند.</p>
+          </article>
+
+          <article class="card">
+            <div class="project-icon" aria-hidden="true">⚙</div>
+            <h3>نکته مدیریت</h3>
+            <p>برای تصویر پروفایل یا پروژه بهتر است لینک مستقیم تصویر با https وارد کنی. برای هر پروژه می‌توانی انتخاب کنی تصویر نمایش داده شود یا حالت گرافیکی پیش‌فرض بماند.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="profileSection" class="admin-section">
+        <div class="section-head">
+          <div class="section-kicker">پروفایل</div>
+          <h2 class="section-title">مدیریت اطلاعات معرفی</h2>
+          <p class="section-desc">نام، عنوان، متن معرفی، درباره من و تصویر پروفایل از این بخش کنترل می‌شود.</p>
+        </div>
+        <div id="profileEditor" class="editor-list"></div>
+      </section>
+
+      <section id="projectsSection" class="admin-section">
+        <div class="section-head">
+          <div class="section-kicker">پروژه‌ها</div>
+          <h2 class="section-title">مدیریت پروژه‌ها</h2>
+          <p class="section-desc">فقط پروژه‌های واقعی را ثبت کن. برای هر پروژه می‌توانی توضیح، هدف، چیزهای تمرین‌شده، تصویر، وضعیت و لینک‌ها را مشخص کنی.</p>
+        </div>
+        <div class="actions">
+          <button id="addProjectBtn" class="btn btn-ghost" type="button">افزودن پروژه</button>
+        </div>
+        <div id="projectsEditor" class="editor-list" style="margin-top: 16px;"></div>
+      </section>
+
+      <section id="interestsSection" class="admin-section">
+        <div class="section-head">
+          <div class="section-kicker">علایق</div>
+          <h2 class="section-title">مدیریت حوزه‌های موردعلاقه</h2>
+          <p class="section-desc">این بخش برای نمایش علاقه‌مندی‌هاست، نه نمایش سطح مهارت یا ادعای تخصص.</p>
+        </div>
+        <div class="actions">
+          <button id="addInterestBtn" class="btn btn-ghost" type="button">افزودن علاقه‌مندی</button>
+        </div>
+        <div id="interestsEditor" class="editor-list" style="margin-top: 16px;"></div>
+      </section>
+
+      <section id="socialsSection" class="admin-section">
+        <div class="section-head">
+          <div class="section-kicker">شبکه‌ها</div>
+          <h2 class="section-title">مدیریت لینک‌های ارتباطی</h2>
+          <p class="section-desc">لینک‌های فعال در صفحه اصلی، صفحه تماس و فوتر نمایش داده می‌شوند.</p>
+        </div>
+        <div class="actions">
+          <button id="addSocialBtn" class="btn btn-ghost" type="button">افزودن لینک</button>
+        </div>
+        <div id="socialsEditor" class="editor-list" style="margin-top: 16px;"></div>
+      </section>
+
+      <section id="messagesSection" class="admin-section">
+        <div class="section-head">
+          <div class="section-kicker">پیام‌ها</div>
+          <h2 class="section-title">پیام‌های دریافتی</h2>
+          <p class="section-desc">پیام‌های فرم تماس اینجا نمایش داده می‌شوند و می‌توانی حذفشان کنی.</p>
+        </div>
+        <div id="messagesList" class="editor-list"></div>
+      </section>
+
+      <section id="settingsSection" class="admin-section">
+        <div class="section-head">
+          <div class="section-kicker">تنظیمات</div>
+          <h2 class="section-title">تنظیمات عمومی سایت</h2>
+          <p class="section-desc">نمایش یا عدم‌نمایش بخش‌های مختلف سایت و متن فوتر را از اینجا تنظیم کن.</p>
+        </div>
+        <div id="settingsEditor" class="editor-list"></div>
+
+        <article class="card" style="margin-top: 18px;">
+          <div class="project-icon" aria-hidden="true">!</div>
+          <h3>نکته مهم</h3>
+          <p>لینک ورود به پنل در منوی عمومی سایت نیست. برای ورود مستقیم از مسیر <span dir="ltr">/admin.html</span> استفاده کن.</p>
+        </article>
+      </section>
+    </main>
+  </section>
+
+  <noscript>برای استفاده از پنل مدیریت باید JavaScript مرورگر فعال باشد.</noscript>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
