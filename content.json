@@ -18,18 +18,17 @@
     {
       "id": "p-1",
       "title": "وب‌سایت شخصی MHK",
-      "description": "وب‌سایت شخصی برای معرفی مسیر یادگیری، علاقه‌مندی‌ها، پروژه‌ها و راه‌های ارتباطی.",
-      "goal": "ساخت یک سایت شخصی واقعی با ظاهر مدرن، محتوای قابل مدیریت و فرم تماس فعال.",
-      "learning": "در این پروژه روی ساختاردهی صفحات، ارتباط فرانت‌اند با API، ذخیره‌سازی JSON و طراحی رابط کاربری تعاملی تمرین شده است.",
+      "description": "وب‌سایت استاتیک شخصی برای معرفی مسیر یادگیری، علاقه‌مندی‌ها، پروژه‌ها و راه‌های ارتباطی.",
+      "goal": "ساخت و انتشار یک سایت شخصی مدرن روی GitHub Pages.",
+      "learning": "در این پروژه روی HTML، CSS، JavaScript و مدیریت محتوای استاتیک با فایل JSON تمرین شده است.",
       "icon": "⌁",
       "image": "",
       "showImage": false,
       "technologies": [
-        "Node.js",
-        "Express",
         "HTML",
         "CSS",
-        "JavaScript"
+        "JavaScript",
+        "GitHub Pages"
       ],
       "status": "در حال توسعه",
       "updatedAt": "۱۴۰۵",
@@ -76,15 +75,21 @@
   ],
   "socials": [
     {
-      "id": "s-1",
-      "name": "GitHub",
-      "url": "https://github.com/MHK242",
+      "id": "s-instagram",
+      "name": "Instagram",
+      "url": "",
       "active": true
     },
     {
       "id": "s-2",
       "name": "LinkedIn",
       "url": "https://www.linkedin.com/in/%D9%85%D8%AD%D9%85%D8%AF%D8%AD%D8%B3%DB%8C%D9%86-%DA%A9%D8%A7%D8%B8%D9%85%DB%8C-2656a5454/",
+      "active": true
+    },
+    {
+      "id": "s-1",
+      "name": "GitHub",
+      "url": "https://github.com/MHK242",
       "active": true
     }
   ]
